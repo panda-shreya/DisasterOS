@@ -15,6 +15,8 @@ import {
 } from "lucide-react";
 import {
   Incident,
+  OptimizedRoute,
+  RiskZoneForecast,
   ShelterSite,
   WeatherTelemetry,
 } from "@/types/disaster";
@@ -22,6 +24,9 @@ import {
 interface TacticalMapProps {
   incidents: Incident[];
   shelters: ShelterSite[];
+  riskZones?: RiskZoneForecast[];
+  riskHorizon?: "1h" | "3h" | "6h" | "12h";
+  optimizedRoute?: OptimizedRoute | null;
   selectedIncidentId: string | null;
   onSelectIncident: (incident: Incident) => void;
   pickMode: boolean;
@@ -40,6 +45,9 @@ const SEVERITY_COLORS: Record<string, string> = {
 export default function TacticalMap({
   incidents,
   shelters,
+  riskZones = [],
+  riskHorizon = "3h",
+  optimizedRoute = null,
   selectedIncidentId,
   onSelectIncident,
   pickMode,
@@ -52,11 +60,14 @@ export default function TacticalMap({
   const incidentLayerRef = useRef<L.LayerGroup | null>(null);
   const shelterLayerRef = useRef<L.LayerGroup | null>(null);
   const unitLayerRef = useRef<L.LayerGroup | null>(null);
+  const riskLayerRef = useRef<L.LayerGroup | null>(null);
+  const routeLayerRef = useRef<L.LayerGroup | null>(null);
   const pickModeRef = useRef(pickMode);
   const onMapPickRef = useRef(onMapPick);
 
   const [showShelters, setShowShelters] = useState(true);
   const [showPerimeters, setShowPerimeters] = useState(true);
+  const [showRiskZones, setShowRiskZones] = useState(true);
   const [darkMap, setDarkMap] = useState(true);
   const [userCoords, setUserCoords] = useState<[number, number] | null>(null);
 
@@ -86,6 +97,8 @@ export default function TacticalMap({
       maxZoom: 19,
     }).addTo(map);
 
+    riskLayerRef.current = L.layerGroup().addTo(map);
+    routeLayerRef.current = L.layerGroup().addTo(map);
     incidentLayerRef.current = L.layerGroup().addTo(map);
     shelterLayerRef.current = L.layerGroup().addTo(map);
     unitLayerRef.current = L.layerGroup().addTo(map);
@@ -117,6 +130,58 @@ export default function TacticalMap({
       mapRef.current = null;
     };
   }, []);
+
+  // Render predictive risk zones
+  useEffect(() => {
+    const layer = riskLayerRef.current;
+    if (!layer) return;
+    layer.clearLayers();
+    if (!showRiskZones || riskZones.length === 0) return;
+
+    riskZones.forEach((rz) => {
+      const score = rz.horizons[riskHorizon];
+      const color =
+        score >= 75 ? "#F43F5E" : score >= 55 ? "#F59E0B" : "#38BDF8";
+      L.circle([rz.lat, rz.lng], {
+        radius: rz.radiusMeters,
+        color,
+        weight: 1,
+        opacity: 0.45,
+        dashArray: "4 6",
+        fillColor: color,
+        fillOpacity: 0.08,
+      })
+        .addTo(layer)
+        .bindTooltip(
+          `<div style="font-family:monospace;font-size:11px;">
+            <strong>${rz.name}</strong><br/>
+            ${riskHorizon} Risk: ${score}/100 · ${rz.dominantFactor}
+          </div>`
+        );
+    });
+  }, [riskZones, riskHorizon, showRiskZones]);
+
+  // Render Dijkstra optimized route polyline
+  useEffect(() => {
+    const layer = routeLayerRef.current;
+    if (!layer) return;
+    layer.clearLayers();
+    if (!optimizedRoute || optimizedRoute.waypoints.length < 2) return;
+
+    L.polyline(optimizedRoute.waypoints, {
+      color: "#10B981",
+      weight: 3.5,
+      opacity: 0.9,
+      dashArray: "8 6",
+    })
+      .addTo(layer)
+      .bindTooltip(
+        `<div style="font-family:monospace;font-size:11px;">
+          <strong>Optimal Route → ${optimizedRoute.incidentCode}</strong><br/>
+          ${optimizedRoute.unitType} · ${optimizedRoute.distanceKm} km (${optimizedRoute.etaMinutes}m)
+        </div>`
+      );
+  }, [optimizedRoute]);
 
   // Render incidents & perimeter rings
   useEffect(() => {
@@ -356,6 +421,18 @@ export default function TacticalMap({
         >
           <Layers className="h-3.5 w-3.5" />
           Zones
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setShowRiskZones((r) => !r)}
+          className={`smooth-transition flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium shadow-lg backdrop-blur-xl ${
+            showRiskZones
+              ? "border-[#F43F5E]/40 bg-[#F43F5E]/15 text-[#F43F5E]"
+              : "border-white/10 bg-[#0D131F]/90 text-[#94A3B8] hover:text-[#F8FAFC]"
+          }`}
+        >
+          Risk ({riskHorizon})
         </button>
 
         <button

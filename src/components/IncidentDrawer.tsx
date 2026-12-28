@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import {
   X,
   MapPin,
@@ -9,8 +9,12 @@ import {
   Plus,
   Minus,
   Radio,
+  Navigation,
+  MessageSquare,
+  Send,
 } from "lucide-react";
 import {
+  AgencyRole,
   Incident,
   IncidentStatus,
   ResourceAllocation,
@@ -20,6 +24,7 @@ import {
 interface IncidentDrawerProps {
   incident: Incident | null;
   resources: ResourceInventoryItem[];
+  currentAgency: AgencyRole;
   onClose: () => void;
   onUpdateStatus: (incidentId: string, status: IncidentStatus) => void;
   onAdjustUnit: (
@@ -27,6 +32,9 @@ interface IncidentDrawerProps {
     unitKey: keyof ResourceAllocation,
     delta: number
   ) => void;
+  onAssignAgency: (incidentId: string, agency: AgencyRole) => void;
+  onAddComment: (incidentId: string, text: string) => void;
+  onOptimizeRoute: (incident: Incident) => void;
 }
 
 const UNIT_LABELS: { key: keyof ResourceAllocation; label: string }[] = [
@@ -42,13 +50,25 @@ const UNIT_LABELS: { key: keyof ResourceAllocation; label: string }[] = [
 export default function IncidentDrawer({
   incident,
   resources,
+  currentAgency,
   onClose,
   onUpdateStatus,
   onAdjustUnit,
+  onAssignAgency,
+  onAddComment,
+  onOptimizeRoute,
 }: IncidentDrawerProps) {
+  const [commentText, setCommentText] = useState("");
   if (!incident) return null;
 
   const statuses: IncidentStatus[] = ["Active", "Contained", "Resolved"];
+  const agencies: AgencyRole[] = [
+    "State SDRF",
+    "Fire Dept",
+    "EMS / Ambulance",
+    "Police",
+    "NGO / Volunteers",
+  ];
 
   return (
     <div className="fixed inset-y-0 right-0 z-[950] flex w-full max-w-md flex-col border-l border-[#1C222B] bg-[#11151B] shadow-2xl">
@@ -205,8 +225,18 @@ export default function IncidentDrawer({
 
         {/* ICS Action Plan */}
         <div>
-          <div className="mb-2 text-xs font-medium text-[#8B96A5]">
-            Recommended ICS Protocol
+          <div className="mb-2 flex items-center justify-between">
+            <span className="text-xs font-medium text-[#8B96A5]">
+              Recommended ICS Protocol
+            </span>
+            <button
+              type="button"
+              onClick={() => onOptimizeRoute(incident)}
+              className="flex items-center gap-1 rounded-full border border-[#10B981]/30 bg-[#10B981]/15 px-3 py-1 text-[11px] font-semibold text-[#10B981] hover:bg-[#10B981]/25"
+            >
+              <Navigation className="h-3 w-3" />
+              Optimize Route (A*)
+            </button>
           </div>
           <ul className="space-y-2">
             {incident.recommendedPlan.map((step, idx) => (
@@ -219,6 +249,78 @@ export default function IncidentDrawer({
               </li>
             ))}
           </ul>
+        </div>
+
+        {/* Multi-Agency Collaboration */}
+        <div className="space-y-3 border-t border-[#1C222B] pt-4">
+          <div className="flex items-center justify-between">
+            <span className="flex items-center gap-1.5 text-xs font-medium text-[#8B96A5]">
+              <MessageSquare className="h-3.5 w-3.5 text-[#38BDF8]" />
+              Multi-Agency Coordination
+            </span>
+            <select
+              value={incident.assignedAgency || currentAgency}
+              onChange={(e) =>
+                onAssignAgency(incident.id, e.target.value as AgencyRole)
+              }
+              className="rounded-full border border-white/10 bg-[#0A0C0F] px-2.5 py-1 text-[11px] text-[#F0F4F8]"
+            >
+              {agencies.map((ag) => (
+                <option key={ag} value={ag}>
+                  Lead: {ag}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="max-h-36 space-y-2 overflow-y-auto rounded-lg border border-[#1C222B] bg-[#0A0C0F] p-2.5">
+            {(incident.comments || []).length === 0 ? (
+              <div className="text-[11px] text-[#8B96A5]">
+                No agency notes yet. Post a coordination update below.
+              </div>
+            ) : (
+              incident.comments?.map((c) => (
+                <div key={c.id} className="text-[11px]">
+                  <div className="flex justify-between text-[#8B96A5]">
+                    <span className="font-semibold text-[#38BDF8]">
+                      {c.agency} · {c.author}
+                    </span>
+                    <span className="font-mono-tabular">
+                      {new Date(c.timestamp).toLocaleTimeString([], {
+                        hour: "2-digit",
+                        minute: "2-digit",
+                      })}
+                    </span>
+                  </div>
+                  <div className="mt-0.5 text-[#F0F4F8]">{c.text}</div>
+                </div>
+              ))
+            )}
+          </div>
+
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (!commentText.trim()) return;
+              onAddComment(incident.id, commentText.trim());
+              setCommentText("");
+            }}
+            className="flex gap-2"
+          >
+            <input
+              type="text"
+              value={commentText}
+              onChange={(e) => setCommentText(e.target.value)}
+              placeholder={`Post note as ${currentAgency}...`}
+              className="flex-1 rounded-full border border-white/10 bg-[#0A0C0F] px-3 py-1.5 text-xs text-[#F0F4F8] focus:border-[#38BDF8] focus:outline-none"
+            />
+            <button
+              type="submit"
+              className="rounded-full bg-[#2563EB] px-3 py-1.5 text-xs font-semibold text-white"
+            >
+              <Send className="h-3.5 w-3.5" />
+            </button>
+          </form>
         </div>
       </div>
     </div>

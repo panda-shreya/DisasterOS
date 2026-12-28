@@ -1,0 +1,15 @@
+{
+  "name": "DisasterOS Field Command",
+  "short_name": "DisasterOS",
+  "start_url": "/demo",
+  "display": "standalone",
+  "background_color": "#060911",
+  "theme_color": "#060911",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

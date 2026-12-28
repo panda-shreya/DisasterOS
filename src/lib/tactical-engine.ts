@@ -1,5 +1,6 @@
 import {
   CopilotAnalysis,
+  CopilotToolTrace,
   Incident,
   IncidentType,
   ResourceAllocation,
@@ -7,6 +8,8 @@ import {
   SeverityLevel,
   WeatherTelemetry,
 } from "@/types/disaster";
+import { INITIAL_SHELTERS } from "@/lib/seed-data";
+import { haversineKm } from "@/lib/routing-engine";
 
 const BASE_SEVERITY: Record<IncidentType, SeverityLevel> = {
   Earthquake: "Critical",
@@ -232,6 +235,55 @@ export function generateCopilotBrief(params: {
 
   const summary = `Tactical assessment for ${targetIncident.code} (${targetIncident.type} at ${targetIncident.location}, ${targetIncident.peopleAffected} affected): Priority ${targetIncident.priorityScore}/10 (${targetIncident.severity}).${weatherNote} Recommend immediate staged deployment and ${evacuationRadiusKm} km perimeter control.`;
 
+  const sortedShelters = [...INITIAL_SHELTERS]
+    .map((s) => ({
+      name: s.name,
+      availableBeds: Math.max(0, s.capacity - s.occupied),
+      distanceKm: Number(
+        haversineKm(targetIncident.lat, targetIncident.lng, s.lat, s.lng).toFixed(1)
+      ),
+    }))
+    .sort((a, b) => a.distanceKm - b.distanceKm);
+
+  const nearestShelter = sortedShelters[0] || null;
+
+  const toolTraces: CopilotToolTrace[] = [
+    {
+      tool: "query_incidents",
+      status: "ok",
+      summary: `Selected ${targetIncident.code} (${targetIncident.type}, ${targetIncident.peopleAffected} affected)`,
+    },
+    {
+      tool: "query_fleet_haversine",
+      status: "ok",
+      summary: `Checked ${resources.filter((r) => r.category === "fleet").length} fleet pools for closest available units`,
+    },
+    {
+      tool: "query_safe_shelters",
+      status: "ok",
+      summary: nearestShelter
+        ? `Nearest open shelter: ${nearestShelter.name} (${nearestShelter.availableBeds} beds, ${nearestShelter.distanceKm} km)`
+        : "Evaluated regional shelter network",
+    },
+    {
+      tool: "check_weather_constraints",
+      status: "ok",
+      summary: weather
+        ? `${weather.condition}, ${weather.windSpeedKmh} km/h wind, ${weather.precipitationMm} mm rain`
+        : "Nominal visibility assumed",
+    },
+  ];
+
+  const selectionRationale = [
+    `Priority ${targetIncident.priorityScore}/10 justifies ${triage.recommendedUnits.rescueTeams} USAR/swiftwater squads and ${triage.recommendedUnits.ambulances} ALS ambulances.`,
+    triage.recommendedUnits.boats > 0
+      ? `Selected ${triage.recommendedUnits.boats} rescue boats due to waterborne/flooded corridor constraints.`
+      : `Excluded boats; ground/fire suppression units prioritized for ${targetIncident.type}.`,
+    nearestShelter
+      ? `Designated ${nearestShelter.name} (${nearestShelter.distanceKm} km away, ${nearestShelter.availableBeds} open beds) as primary evacuation destination.`
+      : "No nearby shelter overflow detected.",
+  ];
+
   return {
     summary,
     riskRating: targetIncident.severity,
@@ -240,5 +292,9 @@ export function generateCopilotBrief(params: {
     recommendedUnits: triage.recommendedUnits,
     actionSteps: triage.recommendedPlan,
     resourceWarnings,
+    toolTraces,
+    selectionRationale,
+    nearestShelter,
+    requiresApproval: true,
   };
 }

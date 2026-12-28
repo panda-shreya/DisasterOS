@@ -1,8 +1,13 @@
 import {
+  AuditEntry,
+  CitizenReport,
   DispatchEvent,
   Incident,
+  MutualAidRequest,
+  PublicWarningAlert,
   ResourceInventoryItem,
   ShelterSite,
+  SupplyChainItem,
 } from "@/types/disaster";
 
 export const INITIAL_INCIDENTS: Incident[] = [
@@ -21,8 +26,11 @@ export const INITIAL_INCIDENTS: Incident[] = [
       "Stormwater overflow breached embankment along Bellandur lakefront; arterial underpass submerged 1.4m with stranded commuters and ground-floor residential flooding.",
     reportedAt: new Date(Date.now() - 42 * 60 * 1000).toISOString(),
     updatedAt: new Date(Date.now() - 6 * 60 * 1000).toISOString(),
+    acknowledgedAt: new Date(Date.now() - 39 * 60 * 1000).toISOString(),
     aiConfidence: 96,
     priorityScore: 9.4,
+    assignedAgency: "State SDRF",
+    source: "Operator",
     assignedUnits: {
       ambulances: 2,
       fireTrucks: 0,
@@ -36,6 +44,15 @@ export const INITIAL_INCIDENTS: Incident[] = [
       "Maintain inflatable boat shuttle across Sector 4B underpass perimeter",
       "Reroute southbound traffic via Sarjapur bypass corridor",
       "Stage medical triage post at Bellandur Community Hall shelter",
+    ],
+    comments: [
+      {
+        id: "c-1",
+        author: "Cmdr. Rao",
+        agency: "State SDRF",
+        text: "Boat Squad 2 & 3 deployed to lakefront underpass. Water rising 8cm/hr.",
+        timestamp: new Date(Date.now() - 12 * 60 * 1000).toISOString(),
+      },
     ],
   },
   {
@@ -53,8 +70,11 @@ export const INITIAL_INCIDENTS: Incident[] = [
       "Electrical transformer fault triggered warehouse fire near chemical packaging bay. Heavy smoke plume drifting northeast.",
     reportedAt: new Date(Date.now() - 28 * 60 * 1000).toISOString(),
     updatedAt: new Date(Date.now() - 4 * 60 * 1000).toISOString(),
+    acknowledgedAt: new Date(Date.now() - 25 * 60 * 1000).toISOString(),
     aiConfidence: 93,
     priorityScore: 8.2,
+    assignedAgency: "Fire Dept",
+    source: "Operator",
     assignedUnits: {
       ambulances: 2,
       fireTrucks: 3,
@@ -69,6 +89,7 @@ export const INITIAL_INCIDENTS: Incident[] = [
       "Cut grid feed to Substation 1A-West before foam suppression",
       "Pre-position burn/inhalation ambulances at Peenya Gate 3",
     ],
+    comments: [],
   },
   {
     id: "inc-103",
@@ -85,8 +106,11 @@ export const INITIAL_INCIDENTS: Incident[] = [
       "Saturated slope failure blocked two lanes of hillside access road. No structural collapse reported; clearing earthmoving crew en route.",
     reportedAt: new Date(Date.now() - 95 * 60 * 1000).toISOString(),
     updatedAt: new Date(Date.now() - 18 * 60 * 1000).toISOString(),
+    acknowledgedAt: new Date(Date.now() - 90 * 60 * 1000).toISOString(),
     aiConfidence: 89,
     priorityScore: 5.8,
+    assignedAgency: "Police",
+    source: "Operator",
     assignedUnits: {
       ambulances: 1,
       fireTrucks: 0,
@@ -100,6 +124,7 @@ export const INITIAL_INCIDENTS: Incident[] = [
       "Hold uphill traffic at Checkpoint 7N until geotechnical check completes",
       "Deploy acoustic ground sensors for secondary slip monitoring",
     ],
+    comments: [],
   },
   {
     id: "inc-104",
@@ -116,8 +141,12 @@ export const INITIAL_INCIDENTS: Incident[] = [
       "Platform escalator malfunction during peak transit window; minor to moderate crush injuries triaged and cleared.",
     reportedAt: new Date(Date.now() - 210 * 60 * 1000).toISOString(),
     updatedAt: new Date(Date.now() - 55 * 60 * 1000).toISOString(),
+    acknowledgedAt: new Date(Date.now() - 207 * 60 * 1000).toISOString(),
+    resolvedAt: new Date(Date.now() - 55 * 60 * 1000).toISOString(),
     aiConfidence: 95,
     priorityScore: 4.1,
+    assignedAgency: "EMS / Ambulance",
+    source: "Operator",
     assignedUnits: {
       ambulances: 0,
       fireTrucks: 0,
@@ -131,6 +160,7 @@ export const INITIAL_INCIDENTS: Incident[] = [
       "All injured commuters transferred to KC General & Columbia Asia",
       "Units returned to Sector 2W staging readiness",
     ],
+    comments: [],
   },
 ];
 
@@ -144,6 +174,8 @@ export const INITIAL_RESOURCES: ResourceInventoryItem[] = [
     deployed: 5,
     category: "fleet",
     readinessPct: 94,
+    lat: 12.9716,
+    lng: 77.5946,
   },
   {
     key: "fireTrucks",
@@ -154,6 +186,8 @@ export const INITIAL_RESOURCES: ResourceInventoryItem[] = [
     deployed: 3,
     category: "fleet",
     readinessPct: 90,
+    lat: 13.001,
+    lng: 77.551,
   },
   {
     key: "rescueTeams",
@@ -164,6 +198,8 @@ export const INITIAL_RESOURCES: ResourceInventoryItem[] = [
     deployed: 6,
     category: "fleet",
     readinessPct: 96,
+    lat: 12.959,
+    lng: 77.638,
   },
   {
     key: "boats",
@@ -174,6 +210,8 @@ export const INITIAL_RESOURCES: ResourceInventoryItem[] = [
     deployed: 4,
     category: "fleet",
     readinessPct: 100,
+    lat: 12.9279,
+    lng: 77.6762,
   },
   {
     key: "helicopters",
@@ -184,6 +222,8 @@ export const INITIAL_RESOURCES: ResourceInventoryItem[] = [
     deployed: 1,
     category: "fleet",
     readinessPct: 88,
+    lat: 13.1007,
+    lng: 77.5963,
   },
   {
     key: "medicalKits",
@@ -276,7 +316,7 @@ export const INITIAL_EVENTS: DispatchEvent[] = [
     incidentCode: "INC-102",
     level: "warning",
     message: "3 Fire & Hazmat engines established perimeter at Peenya Phase II",
-    actor: "Dispatch Control",
+    actor: "Fire Dept",
   },
   {
     id: "evt-2",
@@ -285,7 +325,7 @@ export const INITIAL_EVENTS: DispatchEvent[] = [
     incidentCode: "INC-101",
     level: "critical",
     message: "Medevac Heli-1 tasked for aerial reconnaissance over Sector 4B",
-    actor: "Air Ops",
+    actor: "State SDRF",
   },
   {
     id: "evt-3",
@@ -294,7 +334,7 @@ export const INITIAL_EVENTS: DispatchEvent[] = [
     incidentCode: "INC-103",
     level: "info",
     message: "INC-103 status updated from Active to Contained",
-    actor: "Field Lead",
+    actor: "Police",
   },
   {
     id: "evt-4",
@@ -303,6 +343,181 @@ export const INITIAL_EVENTS: DispatchEvent[] = [
     incidentCode: "INC-104",
     level: "success",
     message: "INC-104 marked Resolved; 3 ambulances returned to Sector 2W pool",
-    actor: "Command",
+    actor: "EMS / Ambulance",
+  },
+];
+
+export const INITIAL_SUPPLY_CHAIN: SupplyChainItem[] = [
+  {
+    id: "sup-1",
+    name: "Potable Water Reserves",
+    category: "Water",
+    unit: "liters",
+    stock: 4200,
+    burnRatePerHour: 320,
+    minThreshold: 1500,
+    status: "Optimal",
+  },
+  {
+    id: "sup-2",
+    name: "72-Hr Emergency Rations",
+    category: "Food",
+    unit: "packs",
+    stock: 245,
+    burnRatePerHour: 28,
+    minThreshold: 120,
+    status: "Low",
+  },
+  {
+    id: "sup-3",
+    name: "Trauma & IV Medicine Kits",
+    category: "Medicine",
+    unit: "kits",
+    stock: 135,
+    burnRatePerHour: 12,
+    minThreshold: 80,
+    status: "Optimal",
+  },
+  {
+    id: "sup-4",
+    name: "Diesel Generator Fuel",
+    category: "Fuel",
+    unit: "liters",
+    stock: 680,
+    burnRatePerHour: 95,
+    minThreshold: 500,
+    status: "Critical",
+  },
+  {
+    id: "sup-5",
+    name: "Lifejackets & Swiftwater Rope",
+    category: "Rescue Gear",
+    unit: "sets",
+    stock: 64,
+    burnRatePerHour: 4,
+    minThreshold: 25,
+    status: "Optimal",
+  },
+];
+
+export const INITIAL_MUTUAL_AID: MutualAidRequest[] = [
+  {
+    id: "ma-1",
+    agency: "NDRF 10th Battalion (Regional)",
+    item: "Inflatable Rescue Boats",
+    quantity: 4,
+    status: "In Transit",
+    etaMinutes: 22,
+    createdAt: new Date(Date.now() - 15 * 60 * 1000).toISOString(),
+  },
+  {
+    id: "ma-2",
+    agency: "Karnataka State Fuel Corp",
+    item: "Diesel Generator Fuel (L)",
+    quantity: 1200,
+    status: "Requested",
+    etaMinutes: 40,
+    createdAt: new Date(Date.now() - 5 * 60 * 1000).toISOString(),
+  },
+];
+
+export const INITIAL_CITIZEN_REPORTS: CitizenReport[] = [
+  {
+    id: "cit-1",
+    category: "Flooded Road",
+    location: "Ecospace Outer Ring Road Service Lane",
+    lat: 12.9265,
+    lng: 77.6815,
+    description:
+      "Water knee-deep near Ecospace gate, 4 cars stalled blocking ambulance lane.",
+    reporterName: "Aarav M.",
+    submittedAt: new Date(Date.now() - 7 * 60 * 1000).toISOString(),
+    imageName: "ecospace-waterlogging.jpg",
+    duplicateScore: 84,
+    geoValid: true,
+    status: "Pending Verification",
+  },
+  {
+    id: "cit-2",
+    category: "Fallen Tree / Infra",
+    location: "Indiranagar 100ft Road",
+    lat: 12.9784,
+    lng: 77.6408,
+    description:
+      "Large banyan branch snapped power line and blocked northbound lane.",
+    reporterName: "Meera K.",
+    submittedAt: new Date(Date.now() - 14 * 60 * 1000).toISOString(),
+    duplicateScore: 12,
+    geoValid: true,
+    status: "Pending Verification",
+  },
+];
+
+export const INITIAL_WARNINGS: PublicWarningAlert[] = [
+  {
+    id: "warn-1",
+    capId: "CAP-IN-KA-2026-0101",
+    headline: "Flash Flood Evacuation Advisory — Bellandur Sector 4B",
+    sector: "Sector 4B",
+    radiusKm: 2.5,
+    severity: "Extreme",
+    language: "English",
+    translatedMessage:
+      "EMERGENCY ALERT: Severe flooding in Bellandur Sector 4B. Avoid Outer Ring Road underpasses. Proceed to Bellandur Civic Relief Hall.",
+    channels: ["SMS", "Push", "Cell Broadcast"],
+    sentAt: new Date(Date.now() - 32 * 60 * 1000).toISOString(),
+    deliveredCount: 14820,
+    acknowledgedCount: 11240,
+  },
+];
+
+export const INITIAL_AUDIT_LOG: AuditEntry[] = [
+  {
+    id: "aud-1",
+    seq: 1,
+    timestamp: new Date(Date.now() - 42 * 60 * 1000).toISOString(),
+    actor: "Cmdr. Rao",
+    agency: "State SDRF",
+    action: "INCIDENT_CREATED",
+    targetCode: "INC-101",
+    beforeState: "NONE",
+    afterState: "Severity=Critical, Status=Active",
+    integrityHash: "a8f4c19d7e2b",
+  },
+  {
+    id: "aud-2",
+    seq: 2,
+    timestamp: new Date(Date.now() - 38 * 60 * 1000).toISOString(),
+    actor: "Dispatch Control",
+    agency: "State SDRF",
+    action: "UNITS_DISPATCHED",
+    targetCode: "INC-101",
+    beforeState: "Boats=0, RescueTeams=0",
+    afterState: "Boats=4, RescueTeams=3, Heli=1",
+    integrityHash: "3b91e02f44c8",
+  },
+  {
+    id: "aud-3",
+    seq: 3,
+    timestamp: new Date(Date.now() - 28 * 60 * 1000).toISOString(),
+    actor: "Chief Nair",
+    agency: "Fire Dept",
+    action: "INCIDENT_CREATED",
+    targetCode: "INC-102",
+    beforeState: "NONE",
+    afterState: "Severity=High, Status=Active",
+    integrityHash: "7c22d88a19f0",
+  },
+  {
+    id: "aud-4",
+    seq: 4,
+    timestamp: new Date(Date.now() - 55 * 60 * 1000).toISOString(),
+    actor: "EMS Lead",
+    agency: "EMS / Ambulance",
+    action: "INCIDENT_RESOLVED",
+    targetCode: "INC-104",
+    beforeState: "Status=Active, Ambulances=3",
+    afterState: "Status=Resolved, UnitsReturned=3",
+    integrityHash: "9e50a71c62d4",
   },
 ];

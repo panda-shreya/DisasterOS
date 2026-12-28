@@ -204,6 +204,40 @@ export default function CopilotView({
               {analysis.summary}
             </p>
 
+            {analysis.toolTraces && analysis.toolTraces.length > 0 && (
+              <div className="rounded-xl border border-white/10 bg-[#060911] p-3.5">
+                <div className="mb-2 text-[11px] font-semibold text-[#38BDF8]">
+                  Agentic Tool Execution Trace
+                </div>
+                <div className="space-y-1.5">
+                  {analysis.toolTraces.map((t, idx) => (
+                    <div
+                      key={idx}
+                      className="flex items-center justify-between gap-2 text-[11px]"
+                    >
+                      <span className="font-mono-tabular text-[#10B981]">
+                        ✓ {t.tool}()
+                      </span>
+                      <span className="truncate text-[#94A3B8]">{t.summary}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {analysis.selectionRationale && analysis.selectionRationale.length > 0 && (
+              <div className="rounded-xl border border-white/10 bg-[#060911] p-3.5">
+                <div className="mb-1.5 text-[11px] font-semibold text-[#F8FAFC]">
+                  Why These Resources Were Selected
+                </div>
+                <ul className="space-y-1 text-[11px] text-[#94A3B8]">
+                  {analysis.selectionRationale.map((r, i) => (
+                    <li key={i}>• {r}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
             {analysis.resourceWarnings.length > 0 && (
               <div className="space-y-1.5">
                 <div className="text-xs font-medium text-[#FF9F0A]">
