@@ -135,7 +135,7 @@ export default function CopilotView({
             <button
               type="submit"
               disabled={loading}
-              className="flex w-full items-center justify-center gap-2 rounded-md bg-[#0A84FF] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#2291ff] disabled:opacity-50"
+              className="smooth-transition flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#2563EB] to-[#0284C7] px-4 py-2.5 text-xs font-semibold text-white shadow-[0_4px_14px_rgba(37,99,235,0.35),inset_0_1px_0_rgba(255,255,255,0.2)] hover:-translate-y-0.5 disabled:opacity-50"
             >
               <Send className="h-3.5 w-3.5" />
               {loading ? "Computing Tactical Plan..." : "Run Tactical Analysis"}
@@ -255,7 +255,7 @@ export default function CopilotView({
                       analysis.recommendedUnits
                     )
                   }
-                  className="flex items-center gap-1.5 rounded-md bg-[#30D158] px-3.5 py-2 text-xs font-semibold text-[#0A0C0F] transition hover:bg-[#3de066]"
+                  className="smooth-transition flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#10B981] to-[#059669] px-4 py-2 text-xs font-semibold text-white shadow-[0_4px_14px_rgba(16,185,129,0.35),inset_0_1px_0_rgba(255,255,255,0.2)] hover:-translate-y-0.5"
                 >
                   <Radio className="h-3.5 w-3.5" />
                   Execute Recommended Dispatch

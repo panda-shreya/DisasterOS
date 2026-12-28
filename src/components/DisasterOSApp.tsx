@@ -576,14 +576,14 @@ export default function DisasterOSApp() {
   );
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#0A0C0F] text-[#F0F4F8]">
+    <div className="flex min-h-screen flex-col bg-[#060911] text-[#F8FAFC]">
       {/* Top Command Bar */}
-      <header className="sticky top-0 z-40 border-b border-[#1C222B] bg-[#0A0C0F]/95 backdrop-blur-md">
+      <header className="sticky top-0 z-40 border-b border-white/10 bg-[#060911]/90 backdrop-blur-xl">
         <div className="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
           <div className="flex items-center gap-4">
             <Link
               href="/"
-              className="smooth-transition flex items-center gap-1.5 rounded-md border border-[#1C222B] bg-[#10141A] px-2.5 py-1.5 text-xs font-medium text-[#8B96A5] hover:border-[#2A3340] hover:text-[#F0F4F8]"
+              className="smooth-transition flex items-center gap-1.5 rounded-full border border-white/12 bg-[#0D131F] px-3 py-1.5 text-xs font-medium text-[#94A3B8] hover:border-white/25 hover:text-[#F8FAFC]"
               title="Back to Project Overview"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
@@ -591,15 +591,15 @@ export default function DisasterOSApp() {
             </Link>
 
             <div className="flex items-center gap-2.5">
-              <div className="flex h-7 w-7 items-center justify-center rounded-md bg-[#FF453A] text-white">
+              <div className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-[#F43F5E] to-[#E11D48] text-white shadow-[0_4px_12px_rgba(244,63,94,0.35)]">
                 <Radio className="h-4 w-4" />
               </div>
-              <span className="font-display text-base font-bold text-[#F0F4F8]">
-                Disaster<span className="text-[#FF453A]">OS</span>
+              <span className="font-display text-base font-bold text-[#F8FAFC]">
+                Disaster<span className="text-[#F43F5E]">OS</span>
               </span>
             </div>
 
-            <nav className="flex items-center gap-1 rounded-lg border border-[#1C222B] bg-[#11151B] p-1">
+            <nav className="flex items-center gap-1 rounded-full border border-white/10 bg-[#0D131F] p-1">
               {[
                 { id: "map", label: "Command Map", icon: MapIcon },
                 { id: "incidents", label: "Incidents", icon: AlertOctagon },
@@ -613,10 +613,10 @@ export default function DisasterOSApp() {
                     key={tab.id}
                     type="button"
                     onClick={() => setActiveTab(tab.id as ActiveTab)}
-                    className={`flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition ${
+                    className={`smooth-transition flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium ${
                       active
-                        ? "bg-[#1C222B] text-[#F0F4F8]"
-                        : "text-[#8B96A5] hover:text-[#F0F4F8]"
+                        ? "bg-[#1E293B] text-[#F8FAFC] shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]"
+                        : "text-[#94A3B8] hover:text-[#F8FAFC]"
                     }`}
                   >
                     <Icon className="h-3.5 w-3.5" />
@@ -628,13 +628,13 @@ export default function DisasterOSApp() {
           </div>
 
           <div className="flex items-center gap-3">
-            <div className="hidden items-center gap-3 rounded-md border border-[#1C222B] bg-[#11151B] px-3 py-1.5 text-xs md:flex">
-              <span className="flex items-center gap-1.5 text-[#30D158]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#30D158]" />
+            <div className="hidden items-center gap-3 rounded-full border border-white/10 bg-[#0D131F] px-3.5 py-1.5 text-xs md:flex">
+              <span className="flex items-center gap-1.5 text-[#10B981]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#10B981]" />
                 ONLINE
               </span>
-              <span className="h-3 w-px bg-[#1C222B]" />
-              <span className="flex items-center gap-1.5 font-mono-tabular text-[#8B96A5]">
+              <span className="h-3 w-px bg-white/15" />
+              <span className="flex items-center gap-1.5 font-mono-tabular text-[#94A3B8]">
                 <Clock className="h-3.5 w-3.5" />
                 {clockText}
               </span>
@@ -643,7 +643,7 @@ export default function DisasterOSApp() {
             <button
               type="button"
               onClick={handleResetDemo}
-              className="rounded-md border border-[#1C222B] bg-[#11151B] p-2 text-[#8B96A5] transition hover:border-[#2A3340] hover:text-[#F0F4F8]"
+              className="smooth-transition rounded-full border border-white/12 bg-[#0D131F] p-2 text-[#94A3B8] hover:border-white/25 hover:text-[#F8FAFC]"
               title="Reset baseline demo state"
             >
               <RotateCcw className="h-3.5 w-3.5" />
@@ -655,7 +655,7 @@ export default function DisasterOSApp() {
                 setPickedCoords(null);
                 setReportModalOpen(true);
               }}
-              className="flex items-center gap-1.5 rounded-md bg-[#FF453A] px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-[#ff5a50]"
+              className="smooth-transition flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#F43F5E] to-[#E11D48] px-4 py-2 text-xs font-semibold text-white shadow-[0_4px_14px_rgba(244,63,94,0.35),inset_0_1px_0_rgba(255,255,255,0.2)] hover:-translate-y-0.5"
             >
               <Plus className="h-3.5 w-3.5" />
               Report Incident
