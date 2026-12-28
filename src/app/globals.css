@@ -54,8 +54,60 @@ body {
   }
 }
 
+@keyframes fadeUpSoft {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes radarSweep {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes statusBreathe {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.85);
+  }
+}
+
 .tactical-ping {
   animation: tacticalPing 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.animate-enter {
+  animation: fadeUpSoft 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-enter-delay-1 {
+  animation: fadeUpSoft 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+
+.animate-enter-delay-2 {
+  animation: fadeUpSoft 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+}
+
+.animate-radar {
+  animation: radarSweep 14s linear infinite;
+}
+
+.animate-breathe {
+  animation: statusBreathe 2.6s ease-in-out infinite;
 }
 
 /* Custom slim scrollbars */

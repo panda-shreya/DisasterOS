@@ -630,7 +630,7 @@ export default function DisasterOSApp() {
           <div className="flex items-center gap-3">
             <div className="hidden items-center gap-3 rounded-full border border-white/10 bg-[#0D131F] px-3.5 py-1.5 text-xs md:flex">
               <span className="flex items-center gap-1.5 text-[#10B981]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#10B981]" />
+                <span className="animate-breathe h-1.5 w-1.5 rounded-full bg-[#10B981]" />
                 ONLINE
               </span>
               <span className="h-3 w-px bg-white/15" />
@@ -713,7 +713,7 @@ export default function DisasterOSApp() {
 
         {/* Active View */}
         {activeTab === "map" && (
-          <div className="grid gap-4 lg:grid-cols-12">
+          <div className="animate-enter grid gap-4 lg:grid-cols-12">
             {/* Map Canvas */}
             <div className="h-[560px] lg:col-span-8 lg:h-[640px]">
               <TacticalMap

@@ -23,7 +23,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "DisasterOS — Emergency Operations & Tactical Dispatch",
+  title: "DisasterOS | Emergency Operations & Tactical Dispatch",
   description:
     "Unified emergency intelligence, keyless Leaflet geospatial dispatch, fleet readiness, and live meteorological telemetry.",
 };

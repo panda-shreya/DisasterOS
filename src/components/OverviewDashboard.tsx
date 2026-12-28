@@ -85,7 +85,7 @@ export default function OverviewDashboard() {
 
           <div className="flex items-center gap-3">
             <span className="hidden items-center gap-1.5 rounded-full border border-[#10B981]/25 bg-[#10B981]/10 px-3 py-1 text-xs font-medium text-[#10B981] sm:inline-flex">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#10B981]" />
+              <span className="animate-breathe h-1.5 w-1.5 rounded-full bg-[#10B981]" />
               Systems Nominal
             </span>
             <Link
@@ -101,7 +101,7 @@ export default function OverviewDashboard() {
       <main className="mx-auto max-w-6xl px-5 sm:px-8">
         {/* Hero Section */}
         <section className="grid gap-10 border-b border-white/10 py-16 lg:grid-cols-12 lg:items-center lg:py-24">
-          <div className="space-y-6 lg:col-span-7">
+          <div className="animate-enter space-y-6 lg:col-span-7">
             <div className="inline-flex items-center gap-2 rounded-full border border-[#38BDF8]/25 bg-[#0D131F]/80 px-3.5 py-1.5 text-xs text-[#38BDF8] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
               <span className="h-1.5 w-1.5 rounded-full bg-[#38BDF8]" />
               Keyless Leaflet Geospatial Engine + Open-Meteo Telemetry
@@ -136,11 +136,14 @@ export default function OverviewDashboard() {
           </div>
 
           {/* Live Sector Snapshot Card */}
-          <div className="lg:col-span-5">
+          <div className="animate-enter-delay-1 lg:col-span-5">
             <div className="overflow-hidden rounded-2xl border border-white/12 bg-[#0D131F]/90 shadow-[0_24px_60px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-xl">
               <div className="flex items-center justify-between border-b border-white/10 px-5 py-3.5">
                 <div className="flex items-center gap-2 text-xs font-semibold text-[#F8FAFC]">
-                  <Activity className="h-3.5 w-3.5 text-[#10B981]" />
+                  <span className="relative flex h-4 w-4 items-center justify-center">
+                    <span className="animate-radar absolute inset-0 rounded-full border border-dashed border-[#38BDF8]/60" />
+                    <Activity className="h-3 w-3 text-[#10B981]" />
+                  </span>
                   Live Sector Snapshot
                 </div>
                 <span className="font-mono-tabular rounded-full bg-white/5 px-2.5 py-0.5 text-[11px] text-[#94A3B8]">
@@ -447,7 +450,7 @@ export default function OverviewDashboard() {
 
       <footer className="border-t border-white/10 py-6">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 text-xs text-[#94A3B8] sm:px-8">
-          <span>DisasterOS — Emergency Intelligence & Dispatch Platform</span>
+          <span>DisasterOS | Emergency Intelligence & Dispatch Platform</span>
           <span className="font-mono-tabular">
             Leaflet + OpenStreetMap · Open-Meteo Telemetry
           </span>
