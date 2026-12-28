@@ -1,10 +1,13 @@
 "use client";
 
 import React, { useCallback, useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import dynamic from "next/dynamic";
 import {
   Activity,
   AlertOctagon,
+  ArrowLeft,
   Bot,
   Clock,
   Layers,
@@ -58,7 +61,14 @@ interface ToastItem {
 }
 
 export default function DisasterOSApp() {
-  const [activeTab, setActiveTab] = useState<ActiveTab>("map");
+  const searchParams = useSearchParams();
+  const initialTabParam = searchParams.get("tab") as ActiveTab | null;
+  const [activeTab, setActiveTab] = useState<ActiveTab>(
+    initialTabParam &&
+      ["map", "incidents", "resources", "copilot"].includes(initialTabParam)
+      ? initialTabParam
+      : "map"
+  );
   const [incidents, setIncidents] = useState<Incident[]>(INITIAL_INCIDENTS);
   const [resources, setResources] =
     useState<ResourceInventoryItem[]>(INITIAL_RESOURCES);
@@ -570,12 +580,21 @@ export default function DisasterOSApp() {
       {/* Top Command Bar */}
       <header className="sticky top-0 z-40 border-b border-[#1C222B] bg-[#0A0C0F]/95 backdrop-blur-md">
         <div className="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
-          <div className="flex items-center gap-5">
+          <div className="flex items-center gap-4">
+            <Link
+              href="/"
+              className="smooth-transition flex items-center gap-1.5 rounded-md border border-[#1C222B] bg-[#10141A] px-2.5 py-1.5 text-xs font-medium text-[#8B96A5] hover:border-[#2A3340] hover:text-[#F0F4F8]"
+              title="Back to Project Overview"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">Overview</span>
+            </Link>
+
             <div className="flex items-center gap-2.5">
               <div className="flex h-7 w-7 items-center justify-center rounded-md bg-[#FF453A] text-white">
                 <Radio className="h-4 w-4" />
               </div>
-              <span className="text-base font-bold tracking-tight text-[#F0F4F8]">
+              <span className="font-display text-base font-bold text-[#F0F4F8]">
                 Disaster<span className="text-[#FF453A]">OS</span>
               </span>
             </div>

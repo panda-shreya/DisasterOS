@@ -1,5 +1,5 @@
-import DisasterOSApp from "@/components/DisasterOSApp";
+import OverviewDashboard from "@/components/OverviewDashboard";
 
 export default function HomePage() {
-  return <DisasterOSApp />;
+  return <OverviewDashboard />;
 }
