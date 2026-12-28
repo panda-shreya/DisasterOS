@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
 :root {
-  --bg-ground: #060911;
-  --bg-surface: #0d131f;
-  --bg-elevated: #131b2b;
+  --bg-ground: #000000;
+  --bg-surface: #0A0A0C;
+  --bg-elevated: #141418;
   --border-hairline: rgba(148, 163, 184, 0.14);
   --border-strong: rgba(148, 163, 184, 0.26);
   --text-primary: #f8fafc;
@@ -117,11 +117,11 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #060911;
+  background: #000000;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1e293b;
+  background: #1C1C22;
   border-radius: 9999px;
 }
 
@@ -134,7 +134,7 @@ body {
   width: 100% !important;
   height: 100% !important;
   min-height: 480px;
-  background: #080d17 !important;
+  background: #050506 !important;
   font-family: var(--font-sans), system-ui, sans-serif !important;
   z-index: 1;
 }
@@ -146,7 +146,7 @@ body {
 
 .leaflet-popup-content-wrapper,
 .leaflet-popup-tip {
-  background: #0d131f !important;
+  background: #0A0A0C !important;
   color: #f8fafc !important;
   border: 1px solid rgba(148, 163, 184, 0.24) !important;
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7) !important;
@@ -171,7 +171,7 @@ body {
 }
 
 .leaflet-control-zoom a:hover {
-  background-color: #1e293b !important;
+  background-color: #1C1C22 !important;
 }
 
 .leaflet-control-attribution {

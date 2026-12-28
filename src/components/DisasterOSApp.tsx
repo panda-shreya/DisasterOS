@@ -74,7 +74,7 @@ import ReportIncidentModal from "@/components/ReportIncidentModal";
 const TacticalMap = dynamic(() => import("@/components/TacticalMap"), {
   ssr: false,
   loading: () => (
-    <div className="flex h-full min-h-[500px] w-full items-center justify-center rounded-2xl border border-white/10 bg-[#0D131F] text-xs text-[#94A3B8]">
+    <div className="flex h-full min-h-[500px] w-full items-center justify-center rounded-2xl border border-white/10 bg-[#0A0A0C] text-xs text-[#94A3B8]">
       Initializing tactical map tiles...
     </div>
   ),
@@ -984,14 +984,14 @@ export default function DisasterOSApp() {
   );
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#060911] text-[#F8FAFC]">
+    <div className="flex min-h-screen flex-col bg-[#000000] text-[#F8FAFC]">
       {/* Top Command Bar */}
-      <header className="sticky top-0 z-40 border-b border-white/10 bg-[#060911]/90 backdrop-blur-xl">
+      <header className="sticky top-0 z-40 border-b border-white/10 bg-[#000000]/90 backdrop-blur-xl">
         <div className="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
           <div className="flex items-center gap-3">
             <Link
               href="/"
-              className="smooth-transition flex items-center gap-1.5 rounded-full border border-white/12 bg-[#0D131F] px-3 py-1.5 text-xs font-medium text-[#94A3B8] hover:border-white/25 hover:text-[#F8FAFC]"
+              className="smooth-transition flex items-center gap-1.5 rounded-full border border-white/12 bg-[#0A0A0C] px-3 py-1.5 text-xs font-medium text-[#94A3B8] hover:border-white/25 hover:text-[#F8FAFC]"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               <span className="hidden sm:inline">Overview</span>
@@ -1006,7 +1006,7 @@ export default function DisasterOSApp() {
               </span>
             </div>
 
-            <nav className="flex flex-wrap items-center gap-1 rounded-full border border-white/10 bg-[#0D131F] p-1">
+            <nav className="flex flex-wrap items-center gap-1 rounded-full border border-white/10 bg-[#0A0A0C] p-1">
               {[
                 { id: "map", label: "Map", icon: MapIcon },
                 { id: "incidents", label: "Incidents", icon: AlertOctagon },
@@ -1025,7 +1025,7 @@ export default function DisasterOSApp() {
                     onClick={() => setActiveTab(tab.id as ActiveTab)}
                     className={`smooth-transition flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium ${
                       active
-                        ? "bg-[#1E293B] text-[#F8FAFC] shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]"
+                        ? "bg-[#1C1C22] text-[#F8FAFC] shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]"
                         : "text-[#94A3B8] hover:text-[#F8FAFC]"
                     }`}
                   >
@@ -1039,7 +1039,7 @@ export default function DisasterOSApp() {
 
           <div className="flex flex-wrap items-center gap-2">
             {/* Multi-Agency Role Switcher */}
-            <div className="hidden items-center gap-1.5 rounded-full border border-white/10 bg-[#0D131F] px-3 py-1 text-xs lg:flex">
+            <div className="hidden items-center gap-1.5 rounded-full border border-white/10 bg-[#0A0A0C] px-3 py-1 text-xs lg:flex">
               <Shield className="h-3.5 w-3.5 text-[#38BDF8]" />
               <select
                 value={currentAgency}
@@ -1047,7 +1047,7 @@ export default function DisasterOSApp() {
                 className="bg-transparent text-xs font-medium text-[#F8FAFC] focus:outline-none"
               >
                 {AGENCIES.map((ag) => (
-                  <option key={ag} value={ag} className="bg-[#0D131F]">
+                  <option key={ag} value={ag} className="bg-[#0A0A0C]">
                     {ag}
                   </option>
                 ))}
@@ -1061,7 +1061,7 @@ export default function DisasterOSApp() {
               className={`smooth-transition flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium ${
                 isOffline
                   ? "border-[#F59E0B]/50 bg-[#F59E0B]/15 text-[#F59E0B]"
-                  : "border-white/10 bg-[#0D131F] text-[#10B981]"
+                  : "border-white/10 bg-[#0A0A0C] text-[#10B981]"
               }`}
               title="Toggle Offline-First Field Responder Mode"
             >
@@ -1078,7 +1078,7 @@ export default function DisasterOSApp() {
               )}
             </button>
 
-            <span className="hidden items-center gap-1.5 rounded-full border border-white/10 bg-[#0D131F] px-3 py-1.5 font-mono-tabular text-xs text-[#94A3B8] 2xl:flex">
+            <span className="hidden items-center gap-1.5 rounded-full border border-white/10 bg-[#0A0A0C] px-3 py-1.5 font-mono-tabular text-xs text-[#94A3B8] 2xl:flex">
               <Clock className="h-3.5 w-3.5" />
               {clockText}
             </span>
@@ -1086,7 +1086,7 @@ export default function DisasterOSApp() {
             <button
               type="button"
               onClick={handleResetDemo}
-              className="smooth-transition rounded-full border border-white/12 bg-[#0D131F] p-2 text-[#94A3B8] hover:border-white/25 hover:text-[#F8FAFC]"
+              className="smooth-transition rounded-full border border-white/12 bg-[#0A0A0C] p-2 text-[#94A3B8] hover:border-white/25 hover:text-[#F8FAFC]"
               title="Reset baseline demo state"
             >
               <RotateCcw className="h-3.5 w-3.5" />
@@ -1111,7 +1111,7 @@ export default function DisasterOSApp() {
       <main className="mx-auto w-full max-w-[1600px] flex-1 px-4 py-4 sm:px-6">
         {/* Compact Operational Telemetry Strip */}
         <div className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
-          <div className="rounded-2xl border border-white/10 bg-[#0D131F] px-4 py-3">
+          <div className="rounded-2xl border border-white/10 bg-[#0A0A0C] px-4 py-3">
             <div className="text-xs text-[#94A3B8]">Active Incidents</div>
             <div className="mt-1 flex items-baseline justify-between">
               <span className="font-mono-tabular text-2xl font-bold text-[#F8FAFC]">
@@ -1123,7 +1123,7 @@ export default function DisasterOSApp() {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-white/10 bg-[#0D131F] px-4 py-3">
+          <div className="rounded-2xl border border-white/10 bg-[#0A0A0C] px-4 py-3">
             <div className="text-xs text-[#94A3B8]">Units Deployed</div>
             <div className="mt-1 flex items-baseline justify-between">
               <span className="font-mono-tabular text-2xl font-bold text-[#F8FAFC]">
@@ -1137,7 +1137,7 @@ export default function DisasterOSApp() {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-white/10 bg-[#0D131F] px-4 py-3">
+          <div className="rounded-2xl border border-white/10 bg-[#0A0A0C] px-4 py-3">
             <div className="text-xs text-[#94A3B8]">Citizens Assisted</div>
             <div className="mt-1 flex items-baseline justify-between">
               <span className="font-mono-tabular text-2xl font-bold text-[#F8FAFC]">
@@ -1150,7 +1150,7 @@ export default function DisasterOSApp() {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-white/10 bg-[#0D131F] px-4 py-3">
+          <div className="rounded-2xl border border-white/10 bg-[#0A0A0C] px-4 py-3">
             <div className="text-xs text-[#94A3B8]">Weather & Top Risk</div>
             <div className="mt-1 truncate text-sm font-medium text-[#F8FAFC]">
               {weather ? `${weather.condition} · ${weather.temperatureC}°C` : "Syncing..."}
@@ -1181,7 +1181,7 @@ export default function DisasterOSApp() {
             </div>
 
             <div className="flex flex-col gap-4 lg:col-span-4">
-              <div className="flex flex-1 flex-col rounded-2xl border border-white/10 bg-[#0D131F]">
+              <div className="flex flex-1 flex-col rounded-2xl border border-white/10 bg-[#0A0A0C]">
                 <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
                   <div className="flex items-center gap-2 text-xs font-semibold text-[#F8FAFC]">
                     <Layers className="h-3.5 w-3.5 text-[#F43F5E]" />
@@ -1237,7 +1237,7 @@ export default function DisasterOSApp() {
                 </div>
               </div>
 
-              <div className="flex flex-1 flex-col rounded-2xl border border-white/10 bg-[#0D131F]">
+              <div className="flex flex-1 flex-col rounded-2xl border border-white/10 bg-[#0A0A0C]">
                 <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
                   <div className="flex items-center gap-2 text-xs font-semibold text-[#F8FAFC]">
                     <Activity className="h-3.5 w-3.5 text-[#38BDF8]" />
@@ -1360,12 +1360,12 @@ export default function DisasterOSApp() {
             key={t.id}
             className={`rounded-full border px-4 py-2 text-xs font-medium shadow-xl backdrop-blur-xl ${
               t.tone === "critical"
-                ? "border-[#F43F5E]/40 bg-[#0D131F]/95 text-[#F43F5E]"
+                ? "border-[#F43F5E]/40 bg-[#0A0A0C]/95 text-[#F43F5E]"
                 : t.tone === "warning"
-                  ? "border-[#F59E0B]/40 bg-[#0D131F]/95 text-[#F59E0B]"
+                  ? "border-[#F59E0B]/40 bg-[#0A0A0C]/95 text-[#F59E0B]"
                   : t.tone === "success"
-                    ? "border-[#10B981]/40 bg-[#0D131F]/95 text-[#10B981]"
-                    : "border-white/15 bg-[#0D131F]/95 text-[#F8FAFC]"
+                    ? "border-[#10B981]/40 bg-[#0A0A0C]/95 text-[#10B981]"
+                    : "border-white/15 bg-[#0A0A0C]/95 text-[#F8FAFC]"
             }`}
           >
             {t.message}

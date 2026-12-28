@@ -39,7 +39,7 @@ export default function SimulationRiskView({
   return (
     <div className="animate-enter space-y-6">
       {/* Predictive Risk Engine */}
-      <div className="rounded-2xl border border-white/10 bg-[#0D131F] p-5">
+      <div className="rounded-2xl border border-white/10 bg-[#0A0A0C] p-5">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
           <div>
             <h2 className="font-display flex items-center gap-2 text-base font-semibold text-[#F8FAFC]">
@@ -51,7 +51,7 @@ export default function SimulationRiskView({
               drainage capacity, and historical incident density.
             </p>
           </div>
-          <div className="flex items-center gap-1 rounded-full border border-white/10 bg-[#060911] p-1">
+          <div className="flex items-center gap-1 rounded-full border border-white/10 bg-[#000000] p-1">
             {(["1h", "3h", "6h", "12h"] as const).map((h) => (
               <button
                 key={h}
@@ -77,7 +77,7 @@ export default function SimulationRiskView({
             return (
               <div
                 key={rz.id}
-                className="rounded-xl border border-white/10 bg-[#060911] p-3.5"
+                className="rounded-xl border border-white/10 bg-[#000000] p-3.5"
               >
                 <div className="flex items-center justify-between">
                   <span className="font-mono-tabular text-[11px] text-[#94A3B8]">
@@ -123,7 +123,7 @@ export default function SimulationRiskView({
       </div>
 
       {/* Digital Twin Simulator */}
-      <div className="rounded-2xl border border-white/10 bg-[#0D131F] p-5">
+      <div className="rounded-2xl border border-white/10 bg-[#0A0A0C] p-5">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
           <div>
             <h2 className="font-display flex items-center gap-2 text-base font-semibold text-[#F8FAFC]">
@@ -142,7 +142,7 @@ export default function SimulationRiskView({
         </div>
 
         <div className="mt-4 grid gap-4 lg:grid-cols-12">
-          <div className="space-y-4 rounded-xl border border-white/10 bg-[#060911] p-4 lg:col-span-4">
+          <div className="space-y-4 rounded-xl border border-white/10 bg-[#000000] p-4 lg:col-span-4">
             <div>
               <div className="mb-1.5 flex justify-between text-xs">
                 <span className="text-[#94A3B8]">Simulated Rainfall Intensity</span>
@@ -173,7 +173,7 @@ export default function SimulationRiskView({
                     className={`w-full rounded-xl border px-3 py-2 text-left text-xs transition ${
                       strategy === s
                         ? "border-[#38BDF8]/60 bg-[#38BDF8]/15 font-semibold text-[#F8FAFC]"
-                        : "border-white/10 bg-[#0D131F] text-[#94A3B8] hover:text-[#F8FAFC]"
+                        : "border-white/10 bg-[#0A0A0C] text-[#94A3B8] hover:text-[#F8FAFC]"
                     }`}
                   >
                     {s}
@@ -182,12 +182,12 @@ export default function SimulationRiskView({
               </div>
             </div>
 
-            <div className="rounded-xl border border-white/10 bg-[#0D131F] p-3 text-xs leading-relaxed text-[#94A3B8]">
+            <div className="rounded-xl border border-white/10 bg-[#0A0A0C] p-3 text-xs leading-relaxed text-[#94A3B8]">
               {sim.summary}
             </div>
           </div>
 
-          <div className="overflow-x-auto rounded-xl border border-white/10 bg-[#060911] p-4 lg:col-span-8">
+          <div className="overflow-x-auto rounded-xl border border-white/10 bg-[#000000] p-4 lg:col-span-8">
             <div className="mb-3 flex items-center justify-between text-xs">
               <span className="flex items-center gap-1.5 font-semibold text-[#F8FAFC]">
                 <Activity className="h-3.5 w-3.5 text-[#10B981]" />

@@ -105,7 +105,7 @@ export default function WarningsCitizenView({
   return (
     <div className="animate-enter grid gap-6 lg:grid-cols-12">
       {/* Geo-Targeted CAP Public Warning System */}
-      <div className="space-y-4 rounded-2xl border border-white/10 bg-[#0D131F] p-5 lg:col-span-6">
+      <div className="space-y-4 rounded-2xl border border-white/10 bg-[#0A0A0C] p-5 lg:col-span-6">
         <div className="flex items-center justify-between border-b border-white/10 pb-3.5">
           <div>
             <h2 className="font-display flex items-center gap-2 text-sm font-semibold text-[#F8FAFC]">
@@ -120,7 +120,7 @@ export default function WarningsCitizenView({
             <button
               type="button"
               onClick={downloadCapXml}
-              className="flex items-center gap-1 rounded-full border border-white/12 bg-[#060911] px-3 py-1 text-[11px] font-medium text-[#38BDF8]"
+              className="flex items-center gap-1 rounded-full border border-white/12 bg-[#000000] px-3 py-1 text-[11px] font-medium text-[#38BDF8]"
             >
               <Download className="h-3 w-3" />
               CAP XML
@@ -137,7 +137,7 @@ export default function WarningsCitizenView({
               type="text"
               value={headline}
               onChange={(e) => setHeadline(e.target.value)}
-              className="w-full rounded-xl border border-white/10 bg-[#060911] px-3 py-2 text-xs text-[#F8FAFC]"
+              className="w-full rounded-xl border border-white/10 bg-[#000000] px-3 py-2 text-xs text-[#F8FAFC]"
             />
           </div>
 
@@ -148,7 +148,7 @@ export default function WarningsCitizenView({
                 type="text"
                 value={sector}
                 onChange={(e) => setSector(e.target.value)}
-                className="w-full rounded-xl border border-white/10 bg-[#060911] px-3 py-2 text-xs text-[#F8FAFC]"
+                className="w-full rounded-xl border border-white/10 bg-[#000000] px-3 py-2 text-xs text-[#F8FAFC]"
               />
             </div>
             <div>
@@ -160,7 +160,7 @@ export default function WarningsCitizenView({
                 step="0.5"
                 value={radiusKm}
                 onChange={(e) => setRadiusKm(Number(e.target.value))}
-                className="font-mono-tabular w-full rounded-xl border border-white/10 bg-[#060911] px-3 py-2 text-xs text-[#F8FAFC]"
+                className="font-mono-tabular w-full rounded-xl border border-white/10 bg-[#000000] px-3 py-2 text-xs text-[#F8FAFC]"
               />
             </div>
             <div>
@@ -172,7 +172,7 @@ export default function WarningsCitizenView({
                 onChange={(e) =>
                   setLanguage(e.target.value as PublicWarningAlert["language"])
                 }
-                className="w-full rounded-xl border border-white/10 bg-[#060911] px-2.5 py-2 text-xs text-[#F8FAFC]"
+                className="w-full rounded-xl border border-white/10 bg-[#000000] px-2.5 py-2 text-xs text-[#F8FAFC]"
               >
                 {["English", "Hindi", "Kannada", "Tamil", "Telugu"].map((l) => (
                   <option key={l} value={l}>
@@ -189,7 +189,7 @@ export default function WarningsCitizenView({
               onChange={(e) =>
                 setSeverity(e.target.value as PublicWarningAlert["severity"])
               }
-              className="rounded-full border border-white/10 bg-[#060911] px-3 py-1.5 text-xs text-[#F8FAFC]"
+              className="rounded-full border border-white/10 bg-[#000000] px-3 py-1.5 text-xs text-[#F8FAFC]"
             >
               <option value="Extreme">CAP Severity: Extreme</option>
               <option value="Severe">CAP Severity: Severe</option>
@@ -211,7 +211,7 @@ export default function WarningsCitizenView({
           {warnings.map((w) => (
             <div
               key={w.id}
-              className="rounded-xl border border-white/10 bg-[#060911] p-3.5 text-xs"
+              className="rounded-xl border border-white/10 bg-[#000000] p-3.5 text-xs"
             >
               <div className="flex items-center justify-between">
                 <span className="font-mono-tabular text-[11px] font-semibold text-[#38BDF8]">
@@ -231,7 +231,7 @@ export default function WarningsCitizenView({
       </div>
 
       {/* Citizen Crowdsourced Intelligence */}
-      <div className="space-y-4 rounded-2xl border border-white/10 bg-[#0D131F] p-5 lg:col-span-6">
+      <div className="space-y-4 rounded-2xl border border-white/10 bg-[#0A0A0C] p-5 lg:col-span-6">
         <div className="border-b border-white/10 pb-3.5">
           <h2 className="font-display flex items-center gap-2 text-sm font-semibold text-[#F8FAFC]">
             <UserCheck className="h-4 w-4 text-[#38BDF8]" />
@@ -257,14 +257,14 @@ export default function WarningsCitizenView({
             setCitDesc("");
             setCitName("");
           }}
-          className="grid grid-cols-2 gap-2.5 rounded-xl border border-white/10 bg-[#060911] p-3.5"
+          className="grid grid-cols-2 gap-2.5 rounded-xl border border-white/10 bg-[#000000] p-3.5"
         >
           <select
             value={citCategory}
             onChange={(e) =>
               setCitCategory(e.target.value as CitizenReport["category"])
             }
-            className="rounded-xl border border-white/10 bg-[#0D131F] px-2.5 py-1.5 text-xs text-[#F8FAFC]"
+            className="rounded-xl border border-white/10 bg-[#0A0A0C] px-2.5 py-1.5 text-xs text-[#F8FAFC]"
           >
             <option>Flooded Road</option>
             <option>Trapped Person</option>
@@ -276,21 +276,21 @@ export default function WarningsCitizenView({
             placeholder="Location / Street"
             value={citLoc}
             onChange={(e) => setCitLoc(e.target.value)}
-            className="rounded-xl border border-white/10 bg-[#0D131F] px-2.5 py-1.5 text-xs text-[#F8FAFC]"
+            className="rounded-xl border border-white/10 bg-[#0A0A0C] px-2.5 py-1.5 text-xs text-[#F8FAFC]"
           />
           <input
             type="text"
             placeholder="Details..."
             value={citDesc}
             onChange={(e) => setCitDesc(e.target.value)}
-            className="col-span-2 rounded-xl border border-white/10 bg-[#0D131F] px-2.5 py-1.5 text-xs text-[#F8FAFC]"
+            className="col-span-2 rounded-xl border border-white/10 bg-[#0A0A0C] px-2.5 py-1.5 text-xs text-[#F8FAFC]"
           />
           <input
             type="text"
             placeholder="Your Name"
             value={citName}
             onChange={(e) => setCitName(e.target.value)}
-            className="rounded-xl border border-white/10 bg-[#0D131F] px-2.5 py-1.5 text-xs text-[#F8FAFC]"
+            className="rounded-xl border border-white/10 bg-[#0A0A0C] px-2.5 py-1.5 text-xs text-[#F8FAFC]"
           />
           <button
             type="submit"
@@ -304,7 +304,7 @@ export default function WarningsCitizenView({
           {citizenReports.map((r) => (
             <div
               key={r.id}
-              className="rounded-xl border border-white/10 bg-[#060911] p-3.5 text-xs"
+              className="rounded-xl border border-white/10 bg-[#000000] p-3.5 text-xs"
             >
               <div className="flex items-center justify-between">
                 <span className="font-semibold text-[#F8FAFC]">

@@ -46,15 +46,15 @@ export default function OverviewDashboard() {
   ).reduce((sum, r) => sum + r.available, 0);
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-[#060911] text-[#F8FAFC]">
+    <div className="relative min-h-screen overflow-hidden bg-[#000000] text-[#F8FAFC]">
       {/* Subtle atmospheric radial depth */}
       <div className="pointer-events-none fixed inset-0 -z-10">
-        <div className="absolute -left-40 -top-40 h-[520px] w-[520px] rounded-full bg-[#2563EB]/12 blur-[140px]" />
+        <div className="absolute -left-40 -top-40 h-[520px] w-[520px] rounded-full bg-white/[0.03] blur-[140px]" />
         <div className="absolute -right-40 top-20 h-[460px] w-[460px] rounded-full bg-[#F43F5E]/10 blur-[140px]" />
       </div>
 
       {/* Top Navigation */}
-      <header className="sticky top-0 z-40 border-b border-white/10 bg-[#060911]/85 backdrop-blur-xl">
+      <header className="sticky top-0 z-40 border-b border-white/10 bg-[#000000]/85 backdrop-blur-xl">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3.5 sm:px-8">
           <Link href="/" className="flex items-center gap-2.5">
             <span className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-[#F43F5E] to-[#E11D48] text-white shadow-[0_4px_14px_rgba(244,63,94,0.4)]">
@@ -102,7 +102,7 @@ export default function OverviewDashboard() {
         {/* Hero Section */}
         <section className="grid gap-10 border-b border-white/10 py-16 lg:grid-cols-12 lg:items-center lg:py-24">
           <div className="animate-enter space-y-6 lg:col-span-7">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#38BDF8]/25 bg-[#0D131F]/80 px-3.5 py-1.5 text-xs text-[#38BDF8] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#38BDF8]/25 bg-[#0A0A0C]/80 px-3.5 py-1.5 text-xs text-[#38BDF8] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
               <span className="h-1.5 w-1.5 rounded-full bg-[#38BDF8]" />
               Keyless Leaflet Geospatial Engine + Open-Meteo Telemetry
             </div>
@@ -122,13 +122,13 @@ export default function OverviewDashboard() {
             <div className="flex flex-wrap items-center gap-3.5 pt-2">
               <Link
                 href="/demo"
-                className="smooth-transition rounded-full bg-[#F8FAFC] px-6 py-3 text-sm font-semibold text-[#060911] shadow-[0_8px_24px_rgba(248,250,252,0.18)] hover:-translate-y-0.5 hover:bg-white"
+                className="smooth-transition rounded-full bg-[#F8FAFC] px-6 py-3 text-sm font-semibold text-[#000000] shadow-[0_8px_24px_rgba(248,250,252,0.18)] hover:-translate-y-0.5 hover:bg-white"
               >
                 Launch Live Demo
               </Link>
               <a
                 href="#capabilities"
-                className="smooth-transition rounded-full border border-white/15 bg-[#0D131F]/80 px-6 py-3 text-sm font-medium text-[#F8FAFC] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] hover:border-white/30 hover:bg-[#131B2B]"
+                className="smooth-transition rounded-full border border-white/15 bg-[#0A0A0C]/80 px-6 py-3 text-sm font-medium text-[#F8FAFC] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] hover:border-white/30 hover:bg-[#141418]"
               >
                 Explore Functionalities
               </a>
@@ -137,7 +137,7 @@ export default function OverviewDashboard() {
 
           {/* Live Sector Snapshot Card */}
           <div className="animate-enter-delay-1 lg:col-span-5">
-            <div className="overflow-hidden rounded-2xl border border-white/12 bg-[#0D131F]/90 shadow-[0_24px_60px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-xl">
+            <div className="overflow-hidden rounded-2xl border border-white/12 bg-[#0A0A0C]/90 shadow-[0_24px_60px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-xl">
               <div className="flex items-center justify-between border-b border-white/10 px-5 py-3.5">
                 <div className="flex items-center gap-2 text-xs font-semibold text-[#F8FAFC]">
                   <span className="relative flex h-4 w-4 items-center justify-center">
@@ -201,7 +201,7 @@ export default function OverviewDashboard() {
                 ))}
 
                 {/* Fleet Summary */}
-                <div className="grid grid-cols-3 divide-x divide-white/10 bg-[#060911]/60 text-center">
+                <div className="grid grid-cols-3 divide-x divide-white/10 bg-[#000000]/60 text-center">
                   <div className="py-3.5">
                     <div className="font-mono-tabular text-lg font-bold text-[#F8FAFC]">
                       {activeIncidents.length}
@@ -240,7 +240,7 @@ export default function OverviewDashboard() {
           </div>
 
           <div className="grid gap-6 md:grid-cols-3">
-            <div className="rounded-2xl border border-white/10 bg-[#0D131F]/80 p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
+            <div className="rounded-2xl border border-white/10 bg-[#0A0A0C]/80 p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
               <div className="font-mono-tabular inline-block rounded-full bg-[#F43F5E]/15 px-3 py-1 text-[11px] font-semibold text-[#F43F5E]">
                 01 / Intake & Triage
               </div>
@@ -254,7 +254,7 @@ export default function OverviewDashboard() {
               </p>
             </div>
 
-            <div className="rounded-2xl border border-white/10 bg-[#0D131F]/80 p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
+            <div className="rounded-2xl border border-white/10 bg-[#0A0A0C]/80 p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
               <div className="font-mono-tabular inline-block rounded-full bg-[#38BDF8]/15 px-3 py-1 text-[11px] font-semibold text-[#38BDF8]">
                 02 / Live Dispatch
               </div>
@@ -268,7 +268,7 @@ export default function OverviewDashboard() {
               </p>
             </div>
 
-            <div className="rounded-2xl border border-white/10 bg-[#0D131F]/80 p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
+            <div className="rounded-2xl border border-white/10 bg-[#0A0A0C]/80 p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
               <div className="font-mono-tabular inline-block rounded-full bg-[#10B981]/15 px-3 py-1 text-[11px] font-semibold text-[#10B981]">
                 03 / Containment & Return
               </div>
@@ -297,7 +297,7 @@ export default function OverviewDashboard() {
           </div>
 
           <div className="grid gap-5 md:grid-cols-2">
-            <div className="smooth-transition rounded-2xl border border-white/10 bg-[#0D131F]/80 p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] hover:border-white/25 hover:bg-[#131B2B]">
+            <div className="smooth-transition rounded-2xl border border-white/10 bg-[#0A0A0C]/80 p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] hover:border-white/25 hover:bg-[#141418]">
               <div className="flex items-center gap-3">
                 <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F43F5E]/15 text-[#F43F5E]">
                   <MapIcon className="h-4 w-4" />
@@ -314,7 +314,7 @@ export default function OverviewDashboard() {
               </p>
             </div>
 
-            <div className="smooth-transition rounded-2xl border border-white/10 bg-[#0D131F]/80 p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] hover:border-white/25 hover:bg-[#131B2B]">
+            <div className="smooth-transition rounded-2xl border border-white/10 bg-[#0A0A0C]/80 p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] hover:border-white/25 hover:bg-[#141418]">
               <div className="flex items-center gap-3">
                 <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#38BDF8]/15 text-[#38BDF8]">
                   <Bot className="h-4 w-4" />
@@ -330,7 +330,7 @@ export default function OverviewDashboard() {
               </p>
             </div>
 
-            <div className="smooth-transition rounded-2xl border border-white/10 bg-[#0D131F]/80 p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] hover:border-white/25 hover:bg-[#131B2B]">
+            <div className="smooth-transition rounded-2xl border border-white/10 bg-[#0A0A0C]/80 p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] hover:border-white/25 hover:bg-[#141418]">
               <div className="flex items-center gap-3">
                 <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F59E0B]/15 text-[#F59E0B]">
                   <Truck className="h-4 w-4" />
@@ -346,7 +346,7 @@ export default function OverviewDashboard() {
               </p>
             </div>
 
-            <div className="smooth-transition rounded-2xl border border-white/10 bg-[#0D131F]/80 p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] hover:border-white/25 hover:bg-[#131B2B]">
+            <div className="smooth-transition rounded-2xl border border-white/10 bg-[#0A0A0C]/80 p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] hover:border-white/25 hover:bg-[#141418]">
               <div className="flex items-center gap-3">
                 <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#10B981]/15 text-[#10B981]">
                   <Download className="h-4 w-4" />
@@ -366,7 +366,7 @@ export default function OverviewDashboard() {
 
         {/* Live Demo Launchpad */}
         <section id="live-demo" className="py-16 lg:py-20">
-          <div className="overflow-hidden rounded-3xl border border-white/15 bg-gradient-to-br from-[#0D131F] via-[#0F172A] to-[#0D131F] shadow-[0_24px_80px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.1)]">
+          <div className="overflow-hidden rounded-3xl border border-white/15 bg-gradient-to-br from-[#0A0A0C] via-[#0E0E12] to-[#0A0A0C] shadow-[0_24px_80px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.1)]">
             <div className="grid gap-8 p-7 sm:p-10 lg:grid-cols-12 lg:items-center">
               <div className="space-y-4 lg:col-span-7">
                 <div className="inline-flex items-center gap-2 rounded-full border border-[#10B981]/25 bg-[#10B981]/10 px-3 py-1 text-xs font-medium text-[#10B981]">
@@ -391,7 +391,7 @@ export default function OverviewDashboard() {
                   </Link>
                   <Link
                     href="/demo?tab=copilot"
-                    className="smooth-transition rounded-full border border-white/15 bg-[#060911]/80 px-5 py-3 text-sm font-medium text-[#F8FAFC] hover:border-white/30 hover:bg-[#131B2B]"
+                    className="smooth-transition rounded-full border border-white/15 bg-[#000000]/80 px-5 py-3 text-sm font-medium text-[#F8FAFC] hover:border-white/30 hover:bg-[#141418]"
                   >
                     Try Triage Copilot
                   </Link>
@@ -430,7 +430,7 @@ export default function OverviewDashboard() {
                     <Link
                       key={item.href}
                       href={item.href}
-                      className="smooth-transition rounded-2xl border border-white/10 bg-[#060911]/70 p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] hover:-translate-y-0.5 hover:border-[#38BDF8]/40 hover:bg-[#131B2B]"
+                      className="smooth-transition rounded-2xl border border-white/10 bg-[#000000]/70 p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] hover:-translate-y-0.5 hover:border-[#38BDF8]/40 hover:bg-[#141418]"
                     >
                       <Icon className="h-4 w-4 text-[#38BDF8]" />
                       <div className="mt-2.5 text-xs font-semibold text-[#F8FAFC]">

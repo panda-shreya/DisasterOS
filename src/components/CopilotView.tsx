@@ -205,7 +205,7 @@ export default function CopilotView({
             </p>
 
             {analysis.toolTraces && analysis.toolTraces.length > 0 && (
-              <div className="rounded-xl border border-white/10 bg-[#060911] p-3.5">
+              <div className="rounded-xl border border-white/10 bg-[#000000] p-3.5">
                 <div className="mb-2 text-[11px] font-semibold text-[#38BDF8]">
                   Agentic Tool Execution Trace
                 </div>
@@ -226,7 +226,7 @@ export default function CopilotView({
             )}
 
             {analysis.selectionRationale && analysis.selectionRationale.length > 0 && (
-              <div className="rounded-xl border border-white/10 bg-[#060911] p-3.5">
+              <div className="rounded-xl border border-white/10 bg-[#000000] p-3.5">
                 <div className="mb-1.5 text-[11px] font-semibold text-[#F8FAFC]">
                   Why These Resources Were Selected
                 </div>

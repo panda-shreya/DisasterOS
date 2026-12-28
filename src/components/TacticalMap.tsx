@@ -219,7 +219,7 @@ export default function TacticalMap({
           }
           <span style="width:${isSelected ? 16 : 12}px;height:${
         isSelected ? 16 : 12
-      }px;border-radius:9999px;background:${color};border:2px solid #060911;box-shadow:0 0 0 2px ${
+      }px;border-radius:9999px;background:${color};border:2px solid #000000;box-shadow:0 0 0 2px ${
         isSelected ? "#F8FAFC" : "rgba(255,255,255,0.25)"
       };"></span>
         </div>
@@ -259,7 +259,7 @@ export default function TacticalMap({
     shelters.forEach((sh) => {
       const icon = L.divIcon({
         className: "disasteros-shelter",
-        html: `<div style="width:22px;height:22px;border-radius:6px;background:#0D131F;border:1.5px solid #38BDF8;color:#38BDF8;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;font-family:monospace;box-shadow:0 4px 12px rgba(0,0,0,0.4);">H</div>`,
+        html: `<div style="width:22px;height:22px;border-radius:6px;background:#0A0A0C;border:1.5px solid #38BDF8;color:#38BDF8;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;font-family:monospace;box-shadow:0 4px 12px rgba(0,0,0,0.4);">H</div>`,
         iconSize: [22, 22],
         iconAnchor: [11, 11],
       });
@@ -303,7 +303,7 @@ export default function TacticalMap({
 
       const unitIcon = L.divIcon({
         className: "disasteros-unit",
-        html: `<div style="padding:2px 8px;border-radius:9999px;background:#2563EB;color:#fff;font-size:10px;font-weight:600;font-family:monospace;white-space:nowrap;border:1px solid #060911;box-shadow:0 4px 12px rgba(37,99,235,0.45);">UNIT-A1</div>`,
+        html: `<div style="padding:2px 8px;border-radius:9999px;background:#2563EB;color:#fff;font-size:10px;font-weight:600;font-family:monospace;white-space:nowrap;border:1px solid #000000;box-shadow:0 4px 12px rgba(37,99,235,0.45);">UNIT-A1</div>`,
         iconSize: [64, 20],
         iconAnchor: [32, 10],
       });
@@ -351,7 +351,7 @@ export default function TacticalMap({
   };
 
   return (
-    <div className="relative h-full min-h-[500px] w-full overflow-hidden rounded-2xl border border-white/10 bg-[#0D131F] shadow-2xl">
+    <div className="relative h-full min-h-[500px] w-full overflow-hidden rounded-2xl border border-white/10 bg-[#0A0A0C] shadow-2xl">
       <div
         ref={containerRef}
         className={`h-full min-h-[500px] w-full ${
@@ -361,7 +361,7 @@ export default function TacticalMap({
 
       {/* Top-left Weather Telemetry HUD */}
       {weather && (
-        <div className="pointer-events-auto absolute left-3.5 top-3.5 z-[400] flex flex-wrap items-center gap-3 rounded-full border border-white/10 bg-[#0D131F]/90 px-4 py-2 text-xs shadow-lg backdrop-blur-xl">
+        <div className="pointer-events-auto absolute left-3.5 top-3.5 z-[400] flex flex-wrap items-center gap-3 rounded-full border border-white/10 bg-[#0A0A0C]/90 px-4 py-2 text-xs shadow-lg backdrop-blur-xl">
           <div className="flex items-center gap-1.5 text-[#F8FAFC]">
             <Thermometer className="h-3.5 w-3.5 text-[#F59E0B]" />
             <span className="font-mono-tabular font-semibold">
@@ -389,7 +389,7 @@ export default function TacticalMap({
           className={`smooth-transition flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium shadow-lg backdrop-blur-xl ${
             pickMode
               ? "border-[#F43F5E]/60 bg-[#F43F5E]/20 text-[#F43F5E]"
-              : "border-white/10 bg-[#0D131F]/90 text-[#F8FAFC] hover:border-white/25"
+              : "border-white/10 bg-[#0A0A0C]/90 text-[#F8FAFC] hover:border-white/25"
           }`}
           title="Click map to pin new incident coordinates"
         >
@@ -403,7 +403,7 @@ export default function TacticalMap({
           className={`smooth-transition flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium shadow-lg backdrop-blur-xl ${
             showShelters
               ? "border-[#38BDF8]/40 bg-[#38BDF8]/15 text-[#38BDF8]"
-              : "border-white/10 bg-[#0D131F]/90 text-[#94A3B8] hover:text-[#F8FAFC]"
+              : "border-white/10 bg-[#0A0A0C]/90 text-[#94A3B8] hover:text-[#F8FAFC]"
           }`}
         >
           <Shield className="h-3.5 w-3.5" />
@@ -416,7 +416,7 @@ export default function TacticalMap({
           className={`smooth-transition flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium shadow-lg backdrop-blur-xl ${
             showPerimeters
               ? "border-[#F59E0B]/40 bg-[#F59E0B]/15 text-[#F59E0B]"
-              : "border-white/10 bg-[#0D131F]/90 text-[#94A3B8] hover:text-[#F8FAFC]"
+              : "border-white/10 bg-[#0A0A0C]/90 text-[#94A3B8] hover:text-[#F8FAFC]"
           }`}
         >
           <Layers className="h-3.5 w-3.5" />
@@ -429,7 +429,7 @@ export default function TacticalMap({
           className={`smooth-transition flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium shadow-lg backdrop-blur-xl ${
             showRiskZones
               ? "border-[#F43F5E]/40 bg-[#F43F5E]/15 text-[#F43F5E]"
-              : "border-white/10 bg-[#0D131F]/90 text-[#94A3B8] hover:text-[#F8FAFC]"
+              : "border-white/10 bg-[#0A0A0C]/90 text-[#94A3B8] hover:text-[#F8FAFC]"
           }`}
         >
           Risk ({riskHorizon})
@@ -438,7 +438,7 @@ export default function TacticalMap({
         <button
           type="button"
           onClick={() => setDarkMap((d) => !d)}
-          className="smooth-transition rounded-full border border-white/10 bg-[#0D131F]/90 p-2 text-[#94A3B8] shadow-lg backdrop-blur-xl hover:border-white/25 hover:text-[#F8FAFC]"
+          className="smooth-transition rounded-full border border-white/10 bg-[#0A0A0C]/90 p-2 text-[#94A3B8] shadow-lg backdrop-blur-xl hover:border-white/25 hover:text-[#F8FAFC]"
           title="Toggle Dark / Street Map"
         >
           <SunMoon className="h-3.5 w-3.5" />
@@ -447,7 +447,7 @@ export default function TacticalMap({
         <button
           type="button"
           onClick={handleLocateMe}
-          className="smooth-transition rounded-full border border-white/10 bg-[#0D131F]/90 p-2 text-[#94A3B8] shadow-lg backdrop-blur-xl hover:border-white/25 hover:text-[#F8FAFC]"
+          className="smooth-transition rounded-full border border-white/10 bg-[#0A0A0C]/90 p-2 text-[#94A3B8] shadow-lg backdrop-blur-xl hover:border-white/25 hover:text-[#F8FAFC]"
           title="Center on my location"
         >
           <LocateFixed className="h-3.5 w-3.5" />
@@ -456,7 +456,7 @@ export default function TacticalMap({
         <button
           type="button"
           onClick={handleFitAll}
-          className="smooth-transition rounded-full border border-white/10 bg-[#0D131F]/90 p-2 text-[#94A3B8] shadow-lg backdrop-blur-xl hover:border-white/25 hover:text-[#F8FAFC]"
+          className="smooth-transition rounded-full border border-white/10 bg-[#0A0A0C]/90 p-2 text-[#94A3B8] shadow-lg backdrop-blur-xl hover:border-white/25 hover:text-[#F8FAFC]"
           title="Fit all active incidents"
         >
           <Maximize2 className="h-3.5 w-3.5" />
@@ -464,7 +464,7 @@ export default function TacticalMap({
       </div>
 
       {/* Bottom-left Legend */}
-      <div className="pointer-events-auto absolute bottom-3.5 left-3.5 z-[400] flex items-center gap-3.5 rounded-full border border-white/10 bg-[#0D131F]/90 px-4 py-1.5 text-[11px] text-[#94A3B8] shadow-lg backdrop-blur-xl">
+      <div className="pointer-events-auto absolute bottom-3.5 left-3.5 z-[400] flex items-center gap-3.5 rounded-full border border-white/10 bg-[#0A0A0C]/90 px-4 py-1.5 text-[11px] text-[#94A3B8] shadow-lg backdrop-blur-xl">
         <span className="flex items-center gap-1.5">
           <span className="h-2 w-2 rounded-full bg-[#F43F5E]" /> Critical
         </span>

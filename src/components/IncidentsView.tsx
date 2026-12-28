@@ -85,7 +85,7 @@ export default function IncidentsView({
           <button
             type="button"
             onClick={onExportCsv}
-            className="smooth-transition flex items-center gap-1.5 rounded-full border border-white/12 bg-[#060911] px-3.5 py-1.5 text-xs font-medium text-[#F8FAFC] hover:border-white/25"
+            className="smooth-transition flex items-center gap-1.5 rounded-full border border-white/12 bg-[#000000] px-3.5 py-1.5 text-xs font-medium text-[#F8FAFC] hover:border-white/25"
           >
             <Download className="h-3.5 w-3.5 text-[#0A84FF]" />
             Export CSV
@@ -94,7 +94,7 @@ export default function IncidentsView({
           <button
             type="button"
             onClick={onExportJson}
-            className="smooth-transition flex items-center gap-1.5 rounded-full border border-white/12 bg-[#060911] px-3.5 py-1.5 text-xs font-medium text-[#F8FAFC] hover:border-white/25"
+            className="smooth-transition flex items-center gap-1.5 rounded-full border border-white/12 bg-[#000000] px-3.5 py-1.5 text-xs font-medium text-[#F8FAFC] hover:border-white/25"
           >
             <FileJson className="h-3.5 w-3.5 text-[#30D158]" />
             SitRep JSON

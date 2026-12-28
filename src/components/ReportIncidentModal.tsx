@@ -172,7 +172,7 @@ export default function ReportIncidentModal({
 
   return (
     <div className="fixed inset-0 z-[1000] flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
-      <div className="w-full max-w-2xl overflow-hidden rounded-2xl border border-white/15 bg-[#0D131F] shadow-2xl">
+      <div className="w-full max-w-2xl overflow-hidden rounded-2xl border border-white/15 bg-[#0A0A0C] shadow-2xl">
         <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
           <div className="flex items-center gap-2.5">
             <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#F43F5E]/15 text-[#F43F5E]">
@@ -206,7 +206,7 @@ export default function ReportIncidentModal({
                 <select
                   value={type}
                   onChange={(e) => setType(e.target.value as IncidentType)}
-                  className="w-full rounded-xl border border-white/10 bg-[#060911] px-3 py-2 text-sm text-[#F8FAFC] focus:border-[#38BDF8] focus:outline-none"
+                  className="w-full rounded-xl border border-white/10 bg-[#000000] px-3 py-2 text-sm text-[#F8FAFC] focus:border-[#38BDF8] focus:outline-none"
                 >
                   {INCIDENT_TYPES.map((t) => (
                     <option key={t} value={t}>
@@ -223,7 +223,7 @@ export default function ReportIncidentModal({
                   type="text"
                   value={sector}
                   onChange={(e) => setSector(e.target.value)}
-                  className="w-full rounded-xl border border-white/10 bg-[#060911] px-3 py-2 text-sm text-[#F8FAFC] focus:border-[#38BDF8] focus:outline-none"
+                  className="w-full rounded-xl border border-white/10 bg-[#000000] px-3 py-2 text-sm text-[#F8FAFC] focus:border-[#38BDF8] focus:outline-none"
                 />
               </div>
             </div>
@@ -238,7 +238,7 @@ export default function ReportIncidentModal({
                 value={location}
                 onChange={(e) => setLocation(e.target.value)}
                 placeholder="e.g. Silk Board Junction Underpass"
-                className="w-full rounded-xl border border-white/10 bg-[#060911] px-3 py-2 text-sm text-[#F8FAFC] placeholder:text-[#475569] focus:border-[#38BDF8] focus:outline-none"
+                className="w-full rounded-xl border border-white/10 bg-[#000000] px-3 py-2 text-sm text-[#F8FAFC] placeholder:text-[#475569] focus:border-[#38BDF8] focus:outline-none"
               />
             </div>
 
@@ -252,7 +252,7 @@ export default function ReportIncidentModal({
                   min={0}
                   value={peopleAffected}
                   onChange={(e) => setPeopleAffected(Number(e.target.value))}
-                  className="font-mono-tabular w-full rounded-xl border border-white/10 bg-[#060911] px-3 py-2 text-sm text-[#F8FAFC] focus:border-[#38BDF8] focus:outline-none"
+                  className="font-mono-tabular w-full rounded-xl border border-white/10 bg-[#000000] px-3 py-2 text-sm text-[#F8FAFC] focus:border-[#38BDF8] focus:outline-none"
                 />
               </div>
               <div>
@@ -264,7 +264,7 @@ export default function ReportIncidentModal({
                   step="0.0001"
                   value={lat}
                   onChange={(e) => setLat(Number(e.target.value))}
-                  className="font-mono-tabular w-full rounded-xl border border-white/10 bg-[#060911] px-3 py-2 text-sm text-[#F8FAFC] focus:border-[#38BDF8] focus:outline-none"
+                  className="font-mono-tabular w-full rounded-xl border border-white/10 bg-[#000000] px-3 py-2 text-sm text-[#F8FAFC] focus:border-[#38BDF8] focus:outline-none"
                 />
               </div>
               <div>
@@ -276,7 +276,7 @@ export default function ReportIncidentModal({
                   step="0.0001"
                   value={lng}
                   onChange={(e) => setLng(Number(e.target.value))}
-                  className="font-mono-tabular w-full rounded-xl border border-white/10 bg-[#060911] px-3 py-2 text-sm text-[#F8FAFC] focus:border-[#38BDF8] focus:outline-none"
+                  className="font-mono-tabular w-full rounded-xl border border-white/10 bg-[#000000] px-3 py-2 text-sm text-[#F8FAFC] focus:border-[#38BDF8] focus:outline-none"
                 />
               </div>
             </div>
@@ -290,7 +290,7 @@ export default function ReportIncidentModal({
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="Describe hazard, trapped individuals, or upload photo/voice..."
-                className="w-full rounded-xl border border-white/10 bg-[#060911] px-3 py-2 text-sm text-[#F8FAFC] placeholder:text-[#475569] focus:border-[#38BDF8] focus:outline-none"
+                className="w-full rounded-xl border border-white/10 bg-[#000000] px-3 py-2 text-sm text-[#F8FAFC] placeholder:text-[#475569] focus:border-[#38BDF8] focus:outline-none"
               />
 
               <div className="mt-2 flex flex-wrap items-center gap-2">
@@ -300,14 +300,14 @@ export default function ReportIncidentModal({
                   className={`flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition ${
                     listening
                       ? "border-[#F43F5E] bg-[#F43F5E]/20 text-[#F43F5E]"
-                      : "border-white/12 bg-[#060911] text-[#94A3B8] hover:text-[#F8FAFC]"
+                      : "border-white/12 bg-[#000000] text-[#94A3B8] hover:text-[#F8FAFC]"
                   }`}
                 >
                   <Mic className="h-3.5 w-3.5" />
                   {listening ? "Listening..." : "Voice Report"}
                 </button>
 
-                <label className="flex cursor-pointer items-center gap-1.5 rounded-full border border-white/12 bg-[#060911] px-3 py-1 text-xs font-medium text-[#94A3B8] hover:text-[#F8FAFC]">
+                <label className="flex cursor-pointer items-center gap-1.5 rounded-full border border-white/12 bg-[#000000] px-3 py-1 text-xs font-medium text-[#94A3B8] hover:text-[#F8FAFC]">
                   <ImagePlus className="h-3.5 w-3.5" />
                   {imageName ? imageName.slice(0, 14) : "Attach Photo"}
                   <input
@@ -347,7 +347,7 @@ export default function ReportIncidentModal({
           </div>
 
           {/* Live ICS Triage Preview */}
-          <div className="flex flex-col justify-between rounded-2xl border border-white/10 bg-[#060911] p-4 md:col-span-2">
+          <div className="flex flex-col justify-between rounded-2xl border border-white/10 bg-[#000000] p-4 md:col-span-2">
             <div className="space-y-3">
               <div className="flex items-center justify-between">
                 <span className="flex items-center gap-1.5 text-xs font-medium text-[#94A3B8]">
@@ -390,19 +390,19 @@ export default function ReportIncidentModal({
                   Suggested Initial Dispatch
                 </div>
                 <div className="font-mono-tabular grid grid-cols-2 gap-1.5 text-xs">
-                  <div className="rounded-lg border border-white/10 bg-[#0D131F] px-2 py-1">
+                  <div className="rounded-lg border border-white/10 bg-[#0A0A0C] px-2 py-1">
                     Amb: {preview.recommendedUnits.ambulances}
                   </div>
-                  <div className="rounded-lg border border-white/10 bg-[#0D131F] px-2 py-1">
+                  <div className="rounded-lg border border-white/10 bg-[#0A0A0C] px-2 py-1">
                     USAR: {preview.recommendedUnits.rescueTeams}
                   </div>
                   {preview.recommendedUnits.fireTrucks > 0 && (
-                    <div className="rounded-lg border border-white/10 bg-[#0D131F] px-2 py-1">
+                    <div className="rounded-lg border border-white/10 bg-[#0A0A0C] px-2 py-1">
                       Fire: {preview.recommendedUnits.fireTrucks}
                     </div>
                   )}
                   {preview.recommendedUnits.boats > 0 && (
-                    <div className="rounded-lg border border-white/10 bg-[#0D131F] px-2 py-1">
+                    <div className="rounded-lg border border-white/10 bg-[#0A0A0C] px-2 py-1">
                       Boats: {preview.recommendedUnits.boats}
                     </div>
                   )}
@@ -421,7 +421,7 @@ export default function ReportIncidentModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="flex-1 rounded-full border border-white/12 bg-[#0D131F] px-3 py-2 text-xs font-medium text-[#94A3B8] transition hover:text-[#F8FAFC]"
+                className="flex-1 rounded-full border border-white/12 bg-[#0A0A0C] px-3 py-2 text-xs font-medium text-[#94A3B8] transition hover:text-[#F8FAFC]"
               >
                 Cancel
               </button>

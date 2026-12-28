@@ -22,7 +22,7 @@ export default function SupplyChainPanel({
   return (
     <div className="mt-6 grid gap-5 lg:grid-cols-12">
       {/* Supply Burn-Rate & Shortage Forecast */}
-      <div className="rounded-2xl border border-white/10 bg-[#0D131F] p-5 lg:col-span-7">
+      <div className="rounded-2xl border border-white/10 bg-[#0A0A0C] p-5 lg:col-span-7">
         <div className="mb-4 flex items-center justify-between">
           <div>
             <h2 className="font-display text-sm font-semibold text-[#F8FAFC]">
@@ -71,7 +71,7 @@ export default function SupplyChainPanel({
                 <button
                   type="button"
                   onClick={() => onReplenishSupply(s.id, 150)}
-                  className="flex items-center gap-1 rounded-full border border-white/12 bg-[#060911] px-3 py-1.5 text-xs font-medium text-[#38BDF8] hover:border-[#38BDF8]/40"
+                  className="flex items-center gap-1 rounded-full border border-white/12 bg-[#000000] px-3 py-1.5 text-xs font-medium text-[#38BDF8] hover:border-[#38BDF8]/40"
                 >
                   <RefreshCw className="h-3 w-3" />
                   Replenish +150
@@ -83,7 +83,7 @@ export default function SupplyChainPanel({
       </div>
 
       {/* Mutual Aid Logistics */}
-      <div className="rounded-2xl border border-white/10 bg-[#0D131F] p-5 lg:col-span-5">
+      <div className="rounded-2xl border border-white/10 bg-[#0A0A0C] p-5 lg:col-span-5">
         <div className="mb-4 flex items-center justify-between">
           <div>
             <h2 className="font-display text-sm font-semibold text-[#F8FAFC]">
@@ -112,7 +112,7 @@ export default function SupplyChainPanel({
           {mutualAid.map((m) => (
             <div
               key={m.id}
-              className="rounded-xl border border-white/10 bg-[#060911] p-3.5 text-xs"
+              className="rounded-xl border border-white/10 bg-[#000000] p-3.5 text-xs"
             >
               <div className="flex items-center justify-between">
                 <span className="font-semibold text-[#F8FAFC]">{m.item}</span>
@@ -135,7 +135,7 @@ export default function SupplyChainPanel({
                 <button
                   type="button"
                   onClick={() => onAdvanceMutualAid(m.id)}
-                  className="mt-2.5 flex items-center gap-1 rounded-full border border-white/12 bg-[#0D131F] px-3 py-1 text-[11px] font-medium text-[#10B981] hover:border-[#10B981]/40"
+                  className="mt-2.5 flex items-center gap-1 rounded-full border border-white/12 bg-[#0A0A0C] px-3 py-1 text-[11px] font-medium text-[#10B981] hover:border-[#10B981]/40"
                 >
                   {m.status === "Requested" ? (
                     <>

@@ -45,7 +45,7 @@ export default function AnalyticsAuditView({
   return (
     <div className="animate-enter space-y-6">
       {/* Response Analytics Engine */}
-      <div className="rounded-2xl border border-white/10 bg-[#0D131F] p-5">
+      <div className="rounded-2xl border border-white/10 bg-[#0A0A0C] p-5">
         <div className="mb-4 flex items-center justify-between border-b border-white/10 pb-3.5">
           <div>
             <h2 className="font-display flex items-center gap-2 text-base font-semibold text-[#F8FAFC]">
@@ -66,7 +66,7 @@ export default function AnalyticsAuditView({
           {kpis.map((k) => (
             <div
               key={k.label}
-              className="rounded-xl border border-white/10 bg-[#060911] p-3.5"
+              className="rounded-xl border border-white/10 bg-[#000000] p-3.5"
             >
               <div className="text-[11px] text-[#94A3B8]">{k.label}</div>
               <div className="font-mono-tabular mt-1 text-xl font-bold text-[#F8FAFC]">
@@ -79,7 +79,7 @@ export default function AnalyticsAuditView({
       </div>
 
       {/* Immutable Incident Audit Trail */}
-      <div className="rounded-2xl border border-white/10 bg-[#0D131F] p-5">
+      <div className="rounded-2xl border border-white/10 bg-[#0A0A0C] p-5">
         <div className="mb-4 flex items-center justify-between border-b border-white/10 pb-3.5">
           <div>
             <h2 className="font-display flex items-center gap-2 text-base font-semibold text-[#F8FAFC]">
